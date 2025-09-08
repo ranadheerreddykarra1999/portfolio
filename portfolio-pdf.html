@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranadheerreddy Karra - Software Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* PDF-optimized styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            font-size: 12px;
+        }
+
+        .page {
+            width: 8.5in;
+            height: 11in;
+            padding: 0.5in;
+            margin: 0 auto;
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1in;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 0.5in;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.25in;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 0.25in;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 1in;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .section {
+            margin-bottom: 0.75in;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5in;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.25in;
+        }
+
+        .summary {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #4b5563;
+            text-align: justify;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5in;
+            margin: 0.5in 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 0.5in;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.25in;
+        }
+
+        .experience-item {
+            margin-bottom: 0.75in;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.25in;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .company {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .duration {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .achievements {
+            list-style: none;
+        }
+
+        .achievements li {
+            margin-bottom: 0.25in;
+            padding-left: 0.5in;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .achievements li::before {
+            content: '•';
+            color: #2563eb;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5in;
+        }
+
+        .skill-category {
+            margin-bottom: 0.5in;
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.25in;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.125in;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25in;
+        }
+
+        .skill-item {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.125in 0.25in;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #e5e7eb;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5in;
+        }
+
+        .project-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.5in;
+            background: #f9fafb;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25in;
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .project-badges {
+            display: flex;
+            gap: 0.25in;
+        }
+
+        .badge {
+            padding: 0.125in 0.25in;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-ai {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-cloud {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-scale {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .project-description {
+            margin-bottom: 0.25in;
+            line-height: 1.5;
+        }
+
+        .project-impact {
+            margin-bottom: 0.25in;
+        }
+
+        .impact-item {
+            margin-bottom: 0.125in;
+            font-size: 0.9rem;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5in;
+        }
+
+        .certification-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.5in;
+            background: #f9fafb;
+        }
+
+        .cert-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.125in;
+        }
+
+        .cert-issuer {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .cert-date {
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-top: 0.125in;
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .education-card .cert-title,
+        .education-card .cert-issuer,
+        .education-card .cert-date {
+            color: white;
+        }
+
+        .education-card .cert-date {
+            opacity: 0.8;
+        }
+
+        @media print {
+            .page {
+                page-break-inside: avoid;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .experience-item {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Header, Summary, and Experience -->
+    <div class="page">
+        <div class="header">
+            <div class="name">Ranadheerreddy Karra</div>
+            <div class="title">Software Engineer II</div>
+            <div class="contact-info">
+                <span>Boston, MA</span>
+                <span>469-536-5009</span>
+                <span>ranadheerreddykarra.connect@gmail.com</span>
+                <span>linkedin.com/in/ranadheer-karra</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Professional Summary</div>
+            <div class="summary">
+                Software Engineer with expertise in scalable distributed systems, cloud-native microservices, and intelligent platforms. 
+                Proven track record of delivering high-performance APIs, event-driven architectures, and AI-powered automation that 
+                reduce costs, improve reliability, and accelerate innovation. Experienced in Java (11+), Spring Boot, AWS, Kafka, 
+                Couchbase, and Kubernetes, with strong foundations in system design, fault tolerance, and applied AI/ML solutions.
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number">70%</span>
+                <div class="stat-label">Performance Improvement</div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">$2.5M</span>
+                <div class="stat-label">Annual Cost Savings</div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">99.9%</span>
+                <div class="stat-label">System Uptime</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Professional Experience</div>
+            
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <span class="job-title">Software Engineer II</span>
+                        <span class="company">Staples, USA</span>
+                    </div>
+                    <span class="duration">06/2024 - Present</span>
+                </div>
+                <ul class="achievements">
+                    <li>Led architecture and design of distributed, fault-tolerant platforms, enabling future traffic growth while aligning with business scalability goals.</li>
+                    <li>Optimized Couchbase partitioning, reducing Request Units by <strong>70%</strong>, improving query performance, and lowering operational costs.</li>
+                    <li>Engineered cloud-native, event-driven microservices with RESTful APIs (Java 11+, Spring Boot, Solace), sustaining sub-second latency at scale with <strong>99.9% uptime</strong>.</li>
+                    <li>Delivered "Review Stream AI", an LLM-powered moderation system, cutting content publishing from 3–4 days to seconds and saving <strong>$2.5M annually</strong> by eliminating vendor costs.</li>
+                    <li>Strengthened cloud infrastructure by securing secrets in Azure Key Vault, managing VM Scale Sets, writing load-balancing scripts, and debugging instances via SSH.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <span class="job-title">Tech Support Assistant</span>
+                        <span class="company">University of North Texas, USA</span>
+                    </div>
+                    <span class="duration">08/2022 - 05/2024</span>
+                </div>
+                <ul class="achievements">
+                    <li>Managed 4,000+ Active Directory users and devices, configuring secure VPNs and workstations via ServiceNow, reducing connectivity issues by <strong>20%</strong> and improving faculty productivity.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: More Experience, Skills, and Projects -->
+    <div class="page">
+        <div class="section">
+            <div class="section-title">Professional Experience (Continued)</div>
+            
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <span class="job-title">Software Engineer</span>
+                        <span class="company">Cognizant, India</span>
+                    </div>
+                    <span class="duration">11/2020 - 07/2022</span>
+                </div>
+                <ul class="achievements">
+                    <li>Collaborated with senior developers to understand Amazon's shipment fulfillment business model and rearchitect it into a scalable microservices system using Temporal workflows.</li>
+                    <li>Developed a core orchestrator service in Spring Boot (Java 17) that coordinated asynchronous activity workers via Temporal, ensuring separation of concerns and modularity.</li>
+                    <li>Designed and implemented an event-driven architecture using Apache Kafka for asynchronous communication, improving system scalability and fault tolerance.</li>
+                    <li>Secured REST API communication between Java-based microservices using Amazon API Gateway authentication and Spring Security mechanisms.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Technical Skills & Expertise</div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages & Frameworks</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Java (11+)</span>
+                        <span class="skill-item">Spring Boot</span>
+                        <span class="skill-item">Spring MVC</span>
+                        <span class="skill-item">React</span>
+                        <span class="skill-item">TypeScript</span>
+                        <span class="skill-item">Hibernate</span>
+                        <span class="skill-item">REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Distributed Systems</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Apache Kafka</span>
+                        <span class="skill-item">Solace</span>
+                        <span class="skill-item">Temporal</span>
+                        <span class="skill-item">Event-Driven Architecture</span>
+                        <span class="skill-item">Microservices</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Couchbase (NoSQL)</span>
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">Oracle</span>
+                        <span class="skill-item">SQL Server</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Cloud & DevOps</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">AWS Lambda</span>
+                        <span class="skill-item">AWS S3</span>
+                        <span class="skill-item">AWS EC2</span>
+                        <span class="skill-item">AWS ECS</span>
+                        <span class="skill-item">AWS API Gateway</span>
+                        <span class="skill-item">Azure VM Scale Sets</span>
+                        <span class="skill-item">Azure Key Vault</span>
+                        <span class="skill-item">Docker</span>
+                        <span class="skill-item">Kubernetes</span>
+                        <span class="skill-item">CI/CD Pipelines</span>
+                        <span class="skill-item">Git</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>System Design & Infrastructure</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Cloud-Native Microservices</span>
+                        <span class="skill-item">High Availability</span>
+                        <span class="skill-item">Fault Tolerance</span>
+                        <span class="skill-item">Observability (Splunk)</span>
+                        <span class="skill-item">Distributed Caching</span>
+                        <span class="skill-item">Secrets Management</span>
+                        <span class="skill-item">Infrastructure Automation</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Core Competencies</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Data Structures & Algorithms</span>
+                        <span class="skill-item">Object-Oriented Programming</span>
+                        <span class="skill-item">Agile Methodology</span>
+                        <span class="skill-item">Test-Driven Development</span>
+                        <span class="skill-item">AI/LLM Integration</span>
+                        <span class="skill-item">Prompt Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Projects, Certifications, and Contact -->
+    <div class="page">
+        <div class="section">
+            <div class="section-title">Featured Projects</div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">Review Stream AI</div>
+                        <div class="project-badges">
+                            <span class="badge badge-ai">AI/ML</span>
+                            <span class="badge badge-cloud">Cloud</span>
+                            <span class="badge badge-scale">Scalable</span>
+                        </div>
+                    </div>
+                    <div class="project-description">
+                        Invented and deployed an LLM-powered real-time review moderation system that detects and sanitizes profanity in customer content.
+                    </div>
+                    <div class="project-impact">
+                        <div class="impact-item">• Reduced publishing time from 3-4 days to seconds</div>
+                        <div class="impact-item">• Saved $2.5M annually by eliminating vendor dependency</div>
+                        <div class="impact-item">• Enhanced customer experience and trust</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-title">Multi-Tenant AI Analytics Agent</div>
+                        <div class="project-badges">
+                            <span class="badge badge-ai">AI/ML</span>
+                            <span class="badge badge-scale">Multi-Tenant</span>
+                        </div>
+                    </div>
+                    <div class="project-description">
+                        Built a multi-tenant AI analytics agent that enables users to ask natural language questions on their own databases (BYODB).
+                    </div>
+                    <div class="project-impact">
+                        <div class="impact-item">• Dynamic schema extraction and query generation</div>
+                        <div class="impact-item">• JWT-based authentication and tenant isolation</div>
+                        <div class="impact-item">• Human-readable insights without data ingestion</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Certifications & Education</div>
+            <div class="certifications-grid">
+                <div class="certification-card">
+                    <div class="cert-title">AWS Certified Developer Associate</div>
+                    <div class="cert-issuer">Amazon Web Services</div>
+                    <div class="cert-date">Valid until: May 2027</div>
+                </div>
+                <div class="certification-card">
+                    <div class="cert-title">Deep Learning.AI - RAG</div>
+                    <div class="cert-issuer">Retrieval Augmented Generation</div>
+                    <div class="cert-date">Coursera</div>
+                </div>
+                <div class="certification-card education-card">
+                    <div class="cert-title">Master of Science in Computer Science</div>
+                    <div class="cert-issuer">University of North Texas</div>
+                    <div class="cert-date">2022 - 2024</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Contact Information</div>
+            <div class="contact-info" style="justify-content: flex-start; gap: 2in;">
+                <div>
+                    <strong>Email:</strong><br>
+                    ranadheerreddykarra.connect@gmail.com
+                </div>
+                <div>
+                    <strong>Phone:</strong><br>
+                    469-536-5009
+                </div>
+                <div>
+                    <strong>LinkedIn:</strong><br>
+                    linkedin.com/in/ranadheer-karra
+                </div>
+                <div>
+                    <strong>Location:</strong><br>
+                    Boston, MA
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
